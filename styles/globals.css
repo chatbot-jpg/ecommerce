@@ -3,43 +3,135 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* 1. Brand/Action Colors (Consistent) */
+    --color-primary-500: #3b82f6;
+    --color-primary-600: #2563eb;
+    --color-primary-700: #1d4ed8;
+
+    --color-danger-500: #ef4444;
+    --color-danger-600: #dc2626;
+    --color-danger-700: #b91c1c;
+
+    /* 2. Semantic Variables (Light Mode) */
+    --bg-default: #f9fafb;     /* Body background */
+    --surface-default: #ffffff; /* Card background */
+    --surface-raised: #ffffff;  /* Raised elements */
+    --surface-muted: #f3f4f6;   /* Muted bg, e.g., disabled input */
+    
+    --text-primary: #111827;   /* Main text */
+    --text-secondary: #4b5563; /* Secondary text */
+    --text-placeholder: #9ca3af; /* Placeholder text */
+    --text-on-primary: #ffffff; /* Text on primary buttons */
+    --text-on-danger: #ffffff;  /* Text on danger buttons */
+
+    --border-default: #d1d5db;  /* Default border, e.g., input */
+    --border-subtle: #e5e7eb;   /* Subtle border, e.g., card */
+
+    --focus-ring: var(--color-primary-500);
+  }
+
+  html.dark {
+    /* 2. Semantic Variables (Dark Mode) */
+    --bg-default: #111827;
+    --surface-default: #1f2937;
+    --surface-raised: #374151;
+    --surface-muted: #374151;
+    
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --text-placeholder: #6b7280;
+    --text-on-primary: #ffffff;
+    --text-on-danger: #ffffff;
+
+    --border-default: #4b5563;
+    --border-subtle: #374151;
+  }
+  
   html {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, "Noto Sans", sans-serif;
+    scroll-behavior: smooth;
+    /* Lets the browser know we support both modes for its UI (e.g., scrollbars) */
+    color-scheme: light dark;
   }
   
   body {
-    @apply bg-gray-50 text-gray-900;
+    /* Uses semantic variables for automatic theme switching */
+    @apply bg-[var(--bg-default)] text-[var(--text-primary)];
+  }
+
+  /* 3. Accessibility: Respects user preference for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
+  /* 4. Utility Components */
+  .container {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* 5. Themed Components (Now much cleaner) */
+  .btn-base {
+    @apply font-medium py-2 px-4 rounded-lg transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)] focus:ring-offset-2
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    @apply btn-base bg-[var(--color-primary-600)] hover:bg-[var(--color-primary-700)] 
+           text-[var(--text-on-primary)];
   }
   
   .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 text-gray-900 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+    /* No dark: prefix needed! */
+    @apply btn-base bg-[var(--surface-raised)] hover:bg-[var(--surface-muted)] 
+           text-[var(--text-primary)] border border-[var(--border-subtle)];
   }
   
   .btn-danger {
-    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+    @apply btn-base bg-[var(--color-danger-600)] hover:bg-[var(--color-danger-700)] 
+           text-[var(--text-on-danger)];
   }
   
   .input-field {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+    /* No dark: prefix needed! */
+    @apply w-full px-3 py-2 border border-[var(--border-default)] rounded-lg 
+           bg-[var(--surface-default)] text-[var(--text-primary)]
+           placeholder:text-[var(--text-placeholder)]
+           focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)] focus:border-transparent
+           disabled:bg-[var(--surface-muted)] disabled:cursor-not-allowed;
   }
   
   .card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+    /* No dark: prefix needed! */
+    @apply bg-[var(--surface-default)] rounded-lg shadow-sm border border-[var(--border-subtle)] p-6;
   }
   
   .product-card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200;
+    /* No dark: prefix needed! */
+    @apply bg-[var(--surface-default)] rounded-lg shadow-sm border border-[var(--border-subtle)] 
+           overflow-hidden transition-shadow duration-200 hover:shadow-md;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .center-content {
+    @apply flex items-center justify-center;
   }
 }
